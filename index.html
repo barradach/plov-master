@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Плов-мастер</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #FFF5E6 0%, #FFE4B5 100%);
+            overflow: hidden;
+            touch-action: manipulation;
+            user-select: none;
+        }
+
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 10px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #FF6B35 0%, #FF8C42 100%);
+            border-radius: 20px;
+            padding: 15px;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+            margin-bottom: 10px;
+        }
+
+        .title {
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            font-size: 16px;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .stat-value {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .game-area {
+            flex: 1;
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            margin-bottom: 10px;
+        }
+
+        .kazan {
+            width: 280px;
+            height: 280px;
+            margin: 20px auto;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+
+        .kazan:active {
+            transform: scale(0.95);
+        }
+
+        .kazan-body {
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 30%, #444, #222);
+            border-radius: 50%;
+            box-shadow: 
+                inset 0 -20px 40px rgba(0,0,0,0.5),
+                0 10px 30px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .plov-content {
+            width: 85%;
+            height: 85%;
+            background: linear-gradient(135deg, #D4A574 0%, #F4C542 50%, #D4A574 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .click-effect {
+            position: absolute;
+            font-size: 24px;
+            font-weight: bold;
+            color: #FF6B35;
+            pointer-events: none;
+            animation: floatUp 1s ease-out forwards;
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px);
+            }
+        }
+
+        .ingredient {
+            position: absolute;
+            font-size: 30px;
+            animation: fall 1s ease-in forwards;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-50px) rotate(0deg);
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(50px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #f0f0f0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-top: 15px;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4CAF50, #8BC34A);
+            border-radius: 15px;
+            transition: width 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .upgrades {
+            background: white;
+            border-radius: 20px;
+            padding: 15px;
+            max-height: 180px;
+            overflow-y: auto;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .upgrade-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #FF6B35;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .upgrade-item {
+            background: linear-gradient(135deg, #FFF5E6 0%, #FFE4B5 100%);
+            padding: 12px;
+            margin-bottom: 8px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+        }
+
+        .upgrade-item:active {
+            transform: scale(0.98);
+        }
+
+        .upgrade-item.available {
+            border-color: #4CAF50;
+        }
+
+        .upgrade-item.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .upgrade-info {
+            flex: 1;
+        }
+
+        .upgrade-name {
+            font-weight: bold;
+            font-size: 15px;
+            margin-bottom: 3px;
+        }
+
+        .upgrade-description {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .upgrade-cost {
+            background: #FF6B35;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .upgrade-cost.owned {
+            background: #4CAF50;
+        }
+
+        .message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0,0,0,0.9);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            z-index: 1000;
+            animation: fadeInOut 2s ease-in-out;
+        }
+
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0; }
+            10%, 90% { opacity: 1; }
+        }
+
+        .level-badge {
+            background: #FFD700;
+            color: #333;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="title">🍚 Плов-мастер 🍚</div>
+            <div class="stats">
+                <div class="stat-item">
+                    <span>💰 Сумы</span>
+                    <span class="stat-value" id="money">0</span>
+                </div>
+                <div class="stat-item">
+                    <span>👨‍🍳 Уровень</span>
+                    <span class="stat-value" id="level">1</span>
+                </div>
+                <div class="stat-item">
+                    <span>⚡ За клик</span>
+                    <span class="stat-value" id="perClick">1</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-area">
+            <div class="kazan" id="kazan">
+                <div class="kazan-body">
+                    <div class="plov-content" id="plov">
+                        🍚
+                    </div>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress">
+                    <span id="progressText">0/10 порций</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="upgrades">
+            <div class="upgrade-title">🛒 Улучшения</div>
+            <div id="upgradesList"></div>
+        </div>
+    </div>
+
+    <script>
+        // Telegram WebApp инициализация
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+        tg.enableClosingConfirmation();
+
+        // Игровые данные
+        let gameState = {
+            money: 0,
+            level: 1,
+            clickPower: 1,
+            portions: 0,
+            portionsNeeded: 10,
+            autoPerSecond: 0,
+            upgrades: {
+                knife: { level: 0, cost: 10, baseCost: 10, multiplier: 1.5 },
+                helper: { level: 0, cost: 50, baseCost: 50, multiplier: 1.6 },
+                kazan: { level: 0, cost: 200, baseCost: 200, multiplier: 1.7 },
+                spices: { level: 0, cost: 500, baseCost: 500, multiplier: 1.8 },
+                oshpaz: { level: 0, cost: 1500, baseCost: 1500, multiplier: 2.0 }
+            }
+        };
+
+        const upgradesConfig = {
+            knife: {
+                name: '🔪 Острый нож',
+                description: 'Быстрее режем морковь',
+                effect: (level) => level * 1
+            },
+            helper: {
+                name: '👨‍🍳 Помощник',
+                description: '+1 сум/сек',
+                effect: (level) => level * 1
+            },
+            kazan: {
+                name: '🍲 Большой казан',
+                description: '+5 за клик',
+                effect: (level) => level * 5
+            },
+            spices: {
+                name: '🌶️ Специи премиум',
+                description: '+2 сум/сек',
+                effect: (level) => level * 2
+            },
+            oshpaz: {
+                name: '👴 Опытный ошпаз',
+                description: '+10 за клик, +5 сум/сек',
+                effect: (level) => level * 10
+            }
+        };
+
+        const messages = [
+            'Ой-бой! Зўр экан! 🔥',
+            'Азамат! 💪',
+            'Супер плов! 🌟',
+            'Жон! ❤️',
+            'Лаззат! 😋',
+            'Гап йўқ! 👌'
+        ];
+
+        const ingredients = ['🥕', '🥩', '🧅', '🧄', '🌶️'];
+
+        // Загрузка данных
+        function loadGame() {
+            const saved = localStorage.getItem('plovMasterGame');
+            if (saved) {
+                const data = JSON.parse(saved);
+                gameState = { ...gameState, ...data };
+            }
+            updateUI();
+        }
+
+        // Сохранение данных
+        function saveGame() {
+            localStorage.setItem('plovMasterGame', JSON.stringify(gameState));
+            
+            // Отправка данных в Telegram Cloud Storage
+            if (tg.CloudStorage) {
+                tg.CloudStorage.setItem('gameState', JSON.stringify(gameState));
+            }
+        }
+
+        // Клик по казану
+        document.getElementById('kazan').addEventListener('click', (e) => {
+            const clickValue = gameState.clickPower;
+            gameState.money += clickValue;
+            gameState.portions++;
+
+            // Эффект клика
+            const effect = document.createElement('div');
+            effect.className = 'click-effect';
+            effect.textContent = `+${clickValue}`;
+            effect.style.left = e.offsetX + 'px';
+            effect.style.top = e.offsetY + 'px';
+            document.getElementById('kazan').appendChild(effect);
+            setTimeout(() => effect.remove(), 1000);
+
+            // Падающий ингредиент
+            const ingredient = document.createElement('div');
+            ingredient.className = 'ingredient';
+            ingredient.textContent = ingredients[Math.floor(Math.random() * ingredients.length)];
+            ingredient.style.left = (Math.random() * 200 + 40) + 'px';
+            ingredient.style.top = '50%';
+            document.getElementById('plov').appendChild(ingredient);
+            setTimeout(() => ingredient.remove(), 1000);
+
+            // Проверка уровня
+            if (gameState.portions >= gameState.portionsNeeded) {
+                levelUp();
+            }
+
+            updateUI();
+            saveGame();
+
+            // Вибрация
+            if (tg.HapticFeedback) {
+                tg.HapticFeedback.impactOccurred('light');
+            }
+        });
+
+        // Повышение уровня
+        function levelUp() {
+            gameState.level++;
+            gameState.portions = 0;
+            gameState.portionsNeeded = Math.floor(gameState.portionsNeeded * 1.5);
+            
+            showMessage(messages[Math.floor(Math.random() * messages.length)]);
+            
+            if (tg.HapticFeedback) {
+                tg.HapticFeedback.notificationOccurred('success');
+            }
+        }
+
+        // Показ сообщения
+        function showMessage(text) {
+            const msg = document.createElement('div');
+            msg.className = 'message';
+            msg.textContent = text;
+            document.body.appendChild(msg);
+            setTimeout(() => msg.remove(), 2000);
+        }
+
+        // Покупка улучшения
+        function buyUpgrade(id) {
+            const upgrade = gameState.upgrades[id];
+            
+            if (gameState.money >= upgrade.cost) {
+                gameState.money -= upgrade.cost;
+                upgrade.level++;
+                upgrade.cost = Math.floor(upgrade.baseCost * Math.pow(upgrade.multiplier, upgrade.level));
+                
+                // Пересчет характеристик
+                calculateStats();
+                updateUI();
+                saveGame();
+                
+                if (tg.HapticFeedback) {
+                    tg.HapticFeedback.impactOccurred('medium');
+                }
+                
+                showMessage('✅ Куплено!');
+            } else {
+                if (tg.HapticFeedback) {
+                    tg.HapticFeedback.notificationOccurred('error');
+                }
+                showMessage('❌ Не хватает сум!');
+            }
+        }
+
+        // Пересчет характеристик
+        function calculateStats() {
+            let clickPower = 1;
+            let autoPerSecond = 0;
+
+            // Нож
+            clickPower += upgradesConfig.knife.effect(gameState.upgrades.knife.level);
+            
+            // Помощник
+            autoPerSecond += upgradesConfig.helper.effect(gameState.upgrades.helper.level);
+            
+            // Казан
+            clickPower += upgradesConfig.kazan.effect(gameState.upgrades.kazan.level);
+            
+            // Специи
+            autoPerSecond += upgradesConfig.spices.effect(gameState.upgrades.spices.level);
+            
+            // Ошпаз
+            if (gameState.upgrades.oshpaz.level > 0) {
+                clickPower += upgradesConfig.oshpaz.effect(gameState.upgrades.oshpaz.level);
+                autoPerSecond += gameState.upgrades.oshpaz.level * 5;
+            }
+
+            gameState.clickPower = clickPower;
+            gameState.autoPerSecond = autoPerSecond;
+        }
+
+        // Автоматический доход
+        setInterval(() => {
+            if (gameState.autoPerSecond > 0) {
+                gameState.money += gameState.autoPerSecond;
+                updateUI();
+                saveGame();
+            }
+        }, 1000);
+
+        // Обновление UI
+        function updateUI() {
+            document.getElementById('money').textContent = Math.floor(gameState.money);
+            document.getElementById('level').textContent = gameState.level;
+            document.getElementById('perClick').textContent = gameState.clickPower;
+            
+            const progress = (gameState.portions / gameState.portionsNeeded) * 100;
+            document.getElementById('progress').style.width = progress + '%';
+            document.getElementById('progressText').textContent = 
+                `${gameState.portions}/${gameState.portionsNeeded} порций`;
+
+            // Обновление списка улучшений
+            renderUpgrades();
+        }
+
+        // Отрисовка улучшений
+        function renderUpgrades() {
+            const list = document.getElementById('upgradesList');
+            list.innerHTML = '';
+
+            Object.keys(upgradesConfig).forEach(id => {
+                const config = upgradesConfig[id];
+                const upgrade = gameState.upgrades[id];
+                
+                const div = document.createElement('div');
+                div.className = 'upgrade-item';
+                
+                if (gameState.money >= upgrade.cost) {
+                    div.classList.add('available');
+                } else {
+                    div.classList.add('disabled');
+                }
+
+                div.innerHTML = `
+                    <div class="upgrade-info">
+                        <div class="upgrade-name">${config.name}</div>
+                        <div class="upgrade-description">${config.description} (${upgrade.level} ур.)</div>
+                    </div>
+                    <div class="upgrade-cost ${upgrade.level > 0 ? 'owned' : ''}">
+                        ${upgrade.level > 0 ? '✓ ' : ''}${upgrade.cost} 💰
+                    </div>
+                `;
+
+                div.addEventListener('click', () => buyUpgrade(id));
+                list.appendChild(div);
+            });
+        }
+
+        // Инициализация
+        loadGame();
+        calculateStats();
+        updateUI();
+
+        // Сохранение при закрытии
+        window.addEventListener('beforeunload', saveGame);
+        
+        // Telegram события
+        tg.onEvent('viewportChanged', () => {
+            if (tg.isExpanded) {
+                console.log('Expanded');
+            }
+        });
+
+        // Кнопка "Поделиться"
+        tg.MainButton.setText('Поделиться результатом 📤');
+        tg.MainButton.onClick(() => {
+            const text = `🍚 Я уже ${gameState.level} уровня в Плов-мастер!\n💰 Заработал ${Math.floor(gameState.money)} сум!\nПопробуй и ты стать лучшим ошпазом Ташкента!`;
+            tg.shareMessage(text);
+        });
+        tg.MainButton.show();
+
+        // Периодическое сохранение
+        setInterval(saveGame, 30000); // каждые 30 секунд
+    </script>
+</body>
+</html>
