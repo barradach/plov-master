@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Плов-мастер</title>
+    <title>Плов-мастер 2.0</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
         * {
@@ -15,10 +15,11 @@
 
         body {
             font-family: 'Arial', sans-serif;
-            background: linear-gradient(135deg, #FFF5E6 0%, #FFE4B5 100%);
+            background: linear-gradient(180deg, #87CEEB 0%, #F0E68C 100%);
             overflow: hidden;
             touch-action: manipulation;
             user-select: none;
+            height: 100vh;
         }
 
         .container {
@@ -27,58 +28,87 @@
             height: 100vh;
             display: flex;
             flex-direction: column;
-            padding: 10px;
+            position: relative;
         }
 
+        /* HEADER */
         .header {
             background: linear-gradient(135deg, #FF6B35 0%, #FF8C42 100%);
-            border-radius: 20px;
-            padding: 15px;
+            padding: 10px 15px;
             color: white;
-            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
-            margin-bottom: 10px;
-        }
-
-        .title {
-            font-size: 24px;
-            font-weight: bold;
-            text-align: center;
-            margin-bottom: 10px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
-        }
-
-        .stats {
             display: flex;
-            justify-content: space-around;
-            font-size: 16px;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            z-index: 100;
         }
 
-        .stat-item {
+        .stat {
             display: flex;
             flex-direction: column;
             align-items: center;
+            font-size: 12px;
         }
 
         .stat-value {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .timer {
+            background: rgba(0,0,0,0.3);
+            padding: 8px 15px;
+            border-radius: 20px;
             font-size: 20px;
             font-weight: bold;
         }
 
+        /* GAME AREA */
         .game-area {
             flex: 1;
-            background: white;
-            border-radius: 20px;
-            padding: 20px;
             position: relative;
             overflow: hidden;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-            margin-bottom: 10px;
+        }
+
+        /* BACKGROUND */
+        .background {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 40%;
+            background: linear-gradient(180deg, transparent 0%, #8B4513 100%);
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            padding-bottom: 20px;
+        }
+
+        .background::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 30%;
+            background: #654321;
+        }
+
+        /* КАЗАНЫ */
+        .kazans {
+            position: absolute;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 10;
         }
 
         .kazan {
-            width: 280px;
-            height: 280px;
-            margin: 20px auto;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle at 30% 30%, #555, #222);
+            border-radius: 50%;
+            box-shadow: inset 0 -10px 20px rgba(0,0,0,0.5), 0 5px 15px rgba(0,0,0,0.3);
             position: relative;
             cursor: pointer;
             transition: transform 0.1s;
@@ -88,89 +118,200 @@
             transform: scale(0.95);
         }
 
-        .kazan-body {
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at 30% 30%, #444, #222);
-            border-radius: 50%;
-            box-shadow: 
-                inset 0 -20px 40px rgba(0,0,0,0.5),
-                0 10px 30px rgba(0,0,0,0.3);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .plov-content {
-            width: 85%;
-            height: 85%;
-            background: linear-gradient(135deg, #D4A574 0%, #F4C542 50%, #D4A574 100%);
+        .kazan-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            height: 90%;
+            background: #D4A574;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 48px;
-            position: relative;
-            transition: all 0.3s;
         }
 
-        .click-effect {
+        .kazan.locked {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .kazan-timer {
             position: absolute;
-            font-size: 24px;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 10px;
+            font-size: 14px;
             font-weight: bold;
-            color: #FF6B35;
-            pointer-events: none;
-            animation: floatUp 1s ease-out forwards;
+            white-space: nowrap;
         }
 
-        @keyframes floatUp {
-            0% {
+        /* КЛИЕНТЫ */
+        .customers-area {
+            position: absolute;
+            top: 20px;
+            width: 100%;
+            height: 200px;
+            display: flex;
+            justify-content: space-around;
+            padding: 0 20px;
+        }
+
+        .customer {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: customerAppear 0.3s ease-out;
+        }
+
+        @keyframes customerAppear {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
                 opacity: 1;
                 transform: translateY(0);
             }
-            100% {
-                opacity: 0;
-                transform: translateY(-100px);
-            }
         }
 
-        .ingredient {
-            position: absolute;
-            font-size: 30px;
-            animation: fall 1s ease-in forwards;
-            pointer-events: none;
+        .customer-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #FFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            border: 3px solid #FFD700;
         }
 
-        @keyframes fall {
-            0% {
-                transform: translateY(-50px) rotate(0deg);
-                opacity: 0;
-            }
-            50% {
-                opacity: 1;
-            }
-            100% {
-                transform: translateY(50px) rotate(360deg);
-                opacity: 0;
-            }
-        }
-
-        .progress-bar {
-            width: 100%;
-            height: 30px;
-            background: #f0f0f0;
+        .customer-order {
+            background: white;
             border-radius: 15px;
-            overflow: hidden;
-            margin-top: 15px;
-            position: relative;
+            padding: 8px 12px;
+            margin-top: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            min-width: 80px;
         }
 
-        .progress-fill {
+        .order-items {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            font-size: 12px;
+        }
+
+        .order-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .patience-bar {
+            width: 100%;
+            height: 8px;
+            background: #ddd;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+
+        .patience-fill {
             height: 100%;
             background: linear-gradient(90deg, #4CAF50, #8BC34A);
+            transition: width 0.3s, background 0.3s;
+        }
+
+        .patience-fill.low {
+            background: linear-gradient(90deg, #FF6B6B, #FF4444);
+        }
+
+        .patience-fill.medium {
+            background: linear-gradient(90deg, #FFA500, #FFD700);
+        }
+
+        /* COOKING PANEL */
+        .cooking-panel {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,1) 100%);
+            border-radius: 20px 20px 0 0;
+            padding: 20px;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.2);
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            z-index: 50;
+        }
+
+        .cooking-panel.active {
+            max-height: 400px;
+        }
+
+        .cooking-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-align: center;
+            color: #FF6B35;
+        }
+
+        .cooking-stages {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .stage {
+            background: #f5f5f5;
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .stage-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stage-name {
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .stage-status {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .stage-progress {
+            width: 100%;
+            height: 30px;
+            background: #ddd;
             border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .stage-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4CAF50, #8BC34A);
             transition: width 0.3s;
             display: flex;
             align-items: center;
@@ -180,77 +321,101 @@
             font-size: 14px;
         }
 
-        .upgrades {
-            background: white;
-            border-radius: 20px;
-            padding: 15px;
-            max-height: 180px;
-            overflow-y: auto;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-        }
-
-        .upgrade-title {
-            font-size: 18px;
-            font-weight: bold;
-            color: #FF6B35;
-            margin-bottom: 10px;
-            text-align: center;
-        }
-
-        .upgrade-item {
-            background: linear-gradient(135deg, #FFF5E6 0%, #FFE4B5 100%);
+        .stage-button {
+            width: 100%;
             padding: 12px;
-            margin-bottom: 8px;
-            border-radius: 12px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+            background: linear-gradient(135deg, #FF6B35, #FF8C42);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
             cursor: pointer;
             transition: all 0.2s;
-            border: 2px solid transparent;
         }
 
-        .upgrade-item:active {
-            transform: scale(0.98);
+        .stage-button:active {
+            transform: scale(0.95);
         }
 
-        .upgrade-item.available {
-            border-color: #4CAF50;
-        }
-
-        .upgrade-item.disabled {
-            opacity: 0.5;
+        .stage-button:disabled {
+            background: #ccc;
             cursor: not-allowed;
         }
 
-        .upgrade-info {
-            flex: 1;
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
         }
 
-        .upgrade-name {
-            font-weight: bold;
-            font-size: 15px;
-            margin-bottom: 3px;
+        .option-btn {
+            padding: 10px;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.2s;
         }
 
-        .upgrade-description {
-            font-size: 12px;
-            color: #666;
+        .option-btn:active {
+            transform: scale(0.95);
         }
 
-        .upgrade-cost {
-            background: #FF6B35;
+        .option-btn.selected {
+            border-color: #4CAF50;
+            background: #E8F5E9;
+        }
+
+        /* MODIFIERS */
+        .modifier-banner {
+            position: absolute;
+            top: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.8);
             color: white;
-            padding: 8px 15px;
+            padding: 10px 20px;
             border-radius: 20px;
-            font-weight: bold;
             font-size: 14px;
+            font-weight: bold;
+            z-index: 90;
+            animation: bannerSlide 0.5s ease-out;
         }
 
-        .upgrade-cost.owned {
-            background: #4CAF50;
+        @keyframes bannerSlide {
+            from {
+                transform: translateX(-50%) translateY(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(-50%) translateY(0);
+                opacity: 1;
+            }
         }
 
+        /* COMBO */
+        .combo-indicator {
+            position: absolute;
+            top: 100px;
+            right: 20px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 18px;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.5);
+            animation: comboPulse 0.5s ease-out;
+        }
+
+        @keyframes comboPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* MESSAGES */
         .message {
             position: fixed;
             top: 50%;
@@ -264,199 +429,612 @@
             font-weight: bold;
             z-index: 1000;
             animation: fadeInOut 2s ease-in-out;
+            pointer-events: none;
         }
 
         @keyframes fadeInOut {
-            0%, 100% { opacity: 0; }
-            10%, 90% { opacity: 1; }
+            0%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+            10%, 90% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
         }
 
-        .level-badge {
-            background: #FFD700;
-            color: #333;
-            padding: 5px 15px;
+        /* RESULT SCREEN */
+        .result-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .result-content {
+            background: white;
             border-radius: 20px;
+            padding: 30px;
+            max-width: 350px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .result-title {
+            font-size: 28px;
             font-weight: bold;
-            font-size: 14px;
-            display: inline-block;
+            color: #FF6B35;
+            margin-bottom: 20px;
+        }
+
+        .result-stats {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .result-stat {
+            display: flex;
+            justify-content: space-between;
+            font-size: 16px;
+            padding: 10px;
+            background: #f5f5f5;
+            border-radius: 10px;
+        }
+
+        .result-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .result-btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .result-btn.primary {
+            background: linear-gradient(135deg, #FF6B35, #FF8C42);
+            color: white;
+        }
+
+        .result-btn.secondary {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .result-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* HELPERS */
+        .helpers {
+            position: absolute;
+            bottom: 220px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 30px;
+        }
+
+        .helper {
+            font-size: 36px;
+            animation: helperWork 2s infinite;
+        }
+
+        @keyframes helperWork {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        /* PARTICLES */
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            animation: particleFloat 1s ease-out forwards;
+        }
+
+        @keyframes particleFloat {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-80px) scale(0.5);
+            }
         }
     </style>
 </head>
 <body>
     <div class="container">
+        <!-- HEADER -->
         <div class="header">
-            <div class="title">🍚 Плов-мастер 🍚</div>
-            <div class="stats">
-                <div class="stat-item">
-                    <span>💰 Сумы</span>
-                    <span class="stat-value" id="money">0</span>
-                </div>
-                <div class="stat-item">
-                    <span>👨‍🍳 Уровень</span>
-                    <span class="stat-value" id="level">1</span>
-                </div>
-                <div class="stat-item">
-                    <span>⚡ За клик</span>
-                    <span class="stat-value" id="perClick">1</span>
-                </div>
+            <div class="stat">
+                <span>💰 Сумы</span>
+                <span class="stat-value" id="money">0</span>
+            </div>
+            <div class="timer" id="timer">5:00</div>
+            <div class="stat">
+                <span>⭐ Заказы</span>
+                <span class="stat-value" id="orders">0/10</span>
             </div>
         </div>
 
+        <!-- GAME AREA -->
         <div class="game-area">
-            <div class="kazan" id="kazan">
-                <div class="kazan-body">
-                    <div class="plov-content" id="plov">
-                        🍚
-                    </div>
-                </div>
-            </div>
-            <div class="progress-bar">
-                <div class="progress-fill" id="progress">
-                    <span id="progressText">0/10 порций</span>
-                </div>
-            </div>
-        </div>
+            <!-- Modifier Banner -->
+            <div class="modifier-banner" id="modifierBanner" style="display: none;"></div>
 
-        <div class="upgrades">
-            <div class="upgrade-title">🛒 Улучшения</div>
-            <div id="upgradesList"></div>
+            <!-- Combo Indicator -->
+            <div class="combo-indicator" id="comboIndicator" style="display: none;">
+                🔥 Комбо x<span id="comboValue">0</span>
+            </div>
+
+            <!-- Customers Area -->
+            <div class="customers-area" id="customersArea"></div>
+
+            <!-- Helpers -->
+            <div class="helpers" id="helpers"></div>
+
+            <!-- Kazans -->
+            <div class="kazans" id="kazans">
+                <div class="kazan" id="kazan1">
+                    <div class="kazan-content">🍚</div>
+                </div>
+            </div>
+
+            <!-- Background -->
+            <div class="background"></div>
+
+            <!-- Cooking Panel -->
+            <div class="cooking-panel" id="cookingPanel">
+                <div class="cooking-title" id="cookingTitle">Готовим плов</div>
+                <div class="cooking-stages" id="cookingStages"></div>
+            </div>
         </div>
     </div>
 
     <script>
-        // Telegram WebApp инициализация
-        const tg = window.Telegram.WebApp;
-        tg.expand();
-        tg.enableClosingConfirmation();
+        // Telegram WebApp
+        const tg = window.Telegram?.WebApp;
+        if (tg) {
+            tg.expand();
+            tg.enableClosingConfirmation();
+        }
 
-        // Игровые данные
-        let gameState = {
+        // GAME STATE
+        const gameState = {
             money: 0,
             level: 1,
-            clickPower: 1,
-            portions: 0,
-            portionsNeeded: 10,
-            autoPerSecond: 0,
-            upgrades: {
-                knife: { level: 0, cost: 10, baseCost: 10, multiplier: 1.5 },
-                helper: { level: 0, cost: 50, baseCost: 50, multiplier: 1.6 },
-                kazan: { level: 0, cost: 200, baseCost: 200, multiplier: 1.7 },
-                spices: { level: 0, cost: 500, baseCost: 500, multiplier: 1.8 },
-                oshpaz: { level: 0, cost: 1500, baseCost: 1500, multiplier: 2.0 }
-            }
+            ordersCompleted: 0,
+            ordersTarget: 10,
+            timeLeft: 300, // 5 minutes
+            combo: 0,
+            customers: [],
+            currentCustomer: null,
+            cookingStage: 0,
+            currentOrder: null,
+            modifiers: [],
+            kazansUnlocked: 1,
+            helpers: []
         };
 
-        const upgradesConfig = {
-            knife: {
-                name: '🔪 Острый нож',
-                description: 'Быстрее режем морковь',
-                effect: (level) => level * 1
+        // CUSTOMER TYPES
+        const customerTypes = [
+            {
+                id: 'ded',
+                emoji: '👴',
+                name: 'Дед Рахим',
+                preferences: { meat: 'high', carrot: 'low', spicy: 'no', size: 'large' },
+                patience: 45,
+                tip: 50
             },
-            helper: {
-                name: '👨‍🍳 Помощник',
-                description: '+1 сум/сек',
-                effect: (level) => level * 1
+            {
+                id: 'office',
+                emoji: '👨‍💼',
+                name: 'Офисник',
+                preferences: { meat: 'medium', carrot: 'medium', spicy: 'no', size: 'medium' },
+                patience: 30,
+                tip: 30
             },
-            kazan: {
-                name: '🍲 Большой казан',
-                description: '+5 за клик',
-                effect: (level) => level * 5
+            {
+                id: 'oyim',
+                emoji: '🧕',
+                name: 'Ойим',
+                preferences: { meat: 'low', carrot: 'high', spicy: 'no', size: 'large' },
+                patience: 50,
+                tip: 40
             },
-            spices: {
-                name: '🌶️ Специи премиум',
-                description: '+2 сум/сек',
-                effect: (level) => level * 2
+            {
+                id: 'student',
+                emoji: '👨‍🎓',
+                name: 'Студент',
+                preferences: { meat: 'medium', carrot: 'medium', spicy: 'yes', size: 'small' },
+                patience: 35,
+                tip: 20
             },
-            oshpaz: {
-                name: '👴 Опытный ошпаз',
-                description: '+10 за клик, +5 сум/сек',
-                effect: (level) => level * 10
+            {
+                id: 'sport',
+                emoji: '💪',
+                name: 'Спортсмен',
+                preferences: { meat: 'high', carrot: 'low', spicy: 'yes', size: 'large' },
+                patience: 40,
+                tip: 60
             }
-        };
-
-        const messages = [
-            'Ой-бой! Зўр экан! 🔥',
-            'Азамат! 💪',
-            'Супер плов! 🌟',
-            'Жон! ❤️',
-            'Лаззат! 😋',
-            'Гап йўқ! 👌'
         ];
 
-        const ingredients = ['🥕', '🥩', '🧅', '🧄', '🌶️'];
+        // MODIFIERS
+        const modifiers = [
+            { id: 'hot', name: '🌞 Жаркий день', effect: 'patience', value: 0.8 },
+            { id: 'holiday', name: '🎉 Праздник', effect: 'customers', value: 1.5 },
+            { id: 'generous', name: '💰 Щедрые чаевые', effect: 'tips', value: 2 },
+            { id: 'rush', name: '⚡ Час пик', effect: 'speed', value: 1.5 }
+        ];
 
-        // Загрузка данных
-        function loadGame() {
-            const saved = localStorage.getItem('plovMasterGame');
-            if (saved) {
-                const data = JSON.parse(saved);
-                gameState = { ...gameState, ...data };
-            }
+        // MESSAGES
+        const successMessages = ['Ой-бой! Зўр экан! 🔥', 'Азамат! 💪', 'Супер плов! 🌟', 'Жон! ❤️', 'Лаззат! 😋', 'Гап йўқ! 👌'];
+
+        // Current cooking data
+        let currentCooking = {
+            meat: null,
+            carrot: null,
+            spicy: null,
+            size: null
+        };
+
+        // INITIALIZATION
+        function init() {
+            // Set random modifier
+            const modifier = modifiers[Math.floor(Math.random() * modifiers.length)];
+            gameState.modifiers.push(modifier);
+            showModifier(modifier);
+
+            // Start timer
+            startTimer();
+
+            // Spawn first customers
+            setTimeout(() => spawnCustomer(), 1000);
+            setInterval(() => {
+                if (gameState.customers.length < 3 && gameState.timeLeft > 0) {
+                    spawnCustomer();
+                }
+            }, 8000);
+
             updateUI();
         }
 
-        // Сохранение данных
-        function saveGame() {
-            localStorage.setItem('plovMasterGame', JSON.stringify(gameState));
-            
-            // Отправка данных в Telegram Cloud Storage
-            if (tg.CloudStorage) {
-                tg.CloudStorage.setItem('gameState', JSON.stringify(gameState));
+        // TIMER
+        function startTimer() {
+            const timerInterval = setInterval(() => {
+                gameState.timeLeft--;
+                updateTimer();
+
+                if (gameState.timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    endGame();
+                }
+            }, 1000);
+        }
+
+        function updateTimer() {
+            const minutes = Math.floor(gameState.timeLeft / 60);
+            const seconds = gameState.timeLeft % 60;
+            document.getElementById('timer').textContent = 
+                `${minutes}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        // SPAWN CUSTOMER
+        function spawnCustomer() {
+            const type = customerTypes[Math.floor(Math.random() * customerTypes.length)];
+            const customer = {
+                id: Date.now(),
+                type: type,
+                patience: type.patience,
+                maxPatience: type.patience,
+                order: generateOrder(type.preferences)
+            };
+
+            gameState.customers.push(customer);
+            renderCustomers();
+
+            // Decrease patience
+            const patienceInterval = setInterval(() => {
+                customer.patience--;
+                if (customer.patience <= 0) {
+                    clearInterval(patienceInterval);
+                    removeCustomer(customer.id);
+                    showMessage('😠 Клиент ушел!');
+                    gameState.combo = 0;
+                    updateUI();
+                }
+                updateCustomerPatience(customer);
+            }, 1000);
+        }
+
+        // GENERATE ORDER
+        function generateOrder(preferences) {
+            return {
+                meat: preferences.meat,
+                carrot: preferences.carrot,
+                spicy: preferences.spicy,
+                size: preferences.size
+            };
+        }
+
+        // RENDER CUSTOMERS
+        function renderCustomers() {
+            const container = document.getElementById('customersArea');
+            container.innerHTML = '';
+
+            gameState.customers.forEach(customer => {
+                const div = document.createElement('div');
+                div.className = 'customer';
+                div.onclick = () => selectCustomer(customer);
+
+                const patiencePercent = (customer.patience / customer.maxPatience) * 100;
+                let patienceClass = '';
+                if (patiencePercent < 30) patienceClass = 'low';
+                else if (patiencePercent < 60) patienceClass = 'medium';
+
+                div.innerHTML = `
+                    <div class="customer-avatar">${customer.type.emoji}</div>
+                    <div class="customer-order">
+                        <div class="order-items">
+                            <div class="order-item">🥩 ${customer.order.meat === 'high' ? '⬆️' : customer.order.meat === 'low' ? '⬇️' : '➡️'}</div>
+                            <div class="order-item">🥕 ${customer.order.carrot === 'high' ? '⬆️' : customer.order.carrot === 'low' ? '⬇️' : '➡️'}</div>
+                            <div class="order-item">🌶️ ${customer.order.spicy === 'yes' ? '✅' : '❌'}</div>
+                            <div class="order-item">📏 ${customer.order.size === 'large' ? 'XL' : customer.order.size === 'small' ? 'S' : 'M'}</div>
+                        </div>
+                        <div class="patience-bar">
+                            <div class="patience-fill ${patienceClass}" style="width: ${patiencePercent}%"></div>
+                        </div>
+                    </div>
+                `;
+
+                container.appendChild(div);
+            });
+        }
+
+        // SELECT CUSTOMER
+        function selectCustomer(customer) {
+            gameState.currentCustomer = customer;
+            gameState.currentOrder = customer.order;
+            currentCooking = { meat: null, carrot: null, spicy: null, size: null };
+            gameState.cookingStage = 0;
+            showCookingPanel();
+        }
+
+        // COOKING PANEL
+        function showCookingPanel() {
+            const panel = document.getElementById('cookingPanel');
+            panel.classList.add('active');
+            renderCookingStage();
+        }
+
+        function hideCookingPanel() {
+            const panel = document.getElementById('cookingPanel');
+            panel.classList.remove('active');
+        }
+
+        function renderCookingStage() {
+            const stages = document.getElementById('cookingStages');
+            const stage = gameState.cookingStage;
+
+            if (stage === 0) {
+                // Meat selection
+                stages.innerHTML = `
+                    <div class="stage">
+                        <div class="stage-header">
+                            <span class="stage-name">🥩 Мясо</span>
+                        </div>
+                        <div class="options-grid">
+                            <div class="option-btn ${currentCooking.meat === 'low' ? 'selected' : ''}" onclick="selectOption('meat', 'low')">
+                                ⬇️<br>Мало
+                            </div>
+                            <div class="option-btn ${currentCooking.meat === 'medium' ? 'selected' : ''}" onclick="selectOption('meat', 'medium')">
+                                ➡️<br>Средне
+                            </div>
+                            <div class="option-btn ${currentCooking.meat === 'high' ? 'selected' : ''}" onclick="selectOption('meat', 'high')">
+                                ⬆️<br>Много
+                            </div>
+                        </div>
+                        <button class="stage-button" onclick="nextStage()" ${!currentCooking.meat ? 'disabled' : ''}>
+                            Далее →
+                        </button>
+                    </div>
+                `;
+            } else if (stage === 1) {
+                // Carrot selection
+                stages.innerHTML = `
+                    <div class="stage">
+                        <div class="stage-header">
+                            <span class="stage-name">🥕 Морковь</span>
+                        </div>
+                        <div class="options-grid">
+                            <div class="option-btn ${currentCooking.carrot === 'low' ? 'selected' : ''}" onclick="selectOption('carrot', 'low')">
+                                ⬇️<br>Мало
+                            </div>
+                            <div class="option-btn ${currentCooking.carrot === 'medium' ? 'selected' : ''}" onclick="selectOption('carrot', 'medium')">
+                                ➡️<br>Средне
+                            </div>
+                            <div class="option-btn ${currentCooking.carrot === 'high' ? 'selected' : ''}" onclick="selectOption('carrot', 'high')">
+                                ⬆️<br>Много
+                            </div>
+                        </div>
+                        <button class="stage-button" onclick="nextStage()" ${!currentCooking.carrot ? 'disabled' : ''}>
+                            Далее →
+                        </button>
+                    </div>
+                `;
+            } else if (stage === 2) {
+                // Spicy selection
+                stages.innerHTML = `
+                    <div class="stage">
+                        <div class="stage-header">
+                            <span class="stage-name">🌶️ Специи</span>
+                        </div>
+                        <div class="options-grid">
+                            <div class="option-btn ${currentCooking.spicy === 'no' ? 'selected' : ''}" onclick="selectOption('spicy', 'no')" style="grid-column: 1 / 2;">
+                                ❌<br>Без специй
+                            </div>
+                            <div class="option-btn ${currentCooking.spicy === 'yes' ? 'selected' : ''}" onclick="selectOption('spicy', 'yes')" style="grid-column: 2 / 4;">
+                                ✅<br>Острый
+                            </div>
+                        </div>
+                        <button class="stage-button" onclick="nextStage()" ${!currentCooking.spicy ? 'disabled' : ''}>
+                            Далее →
+                        </button>
+                    </div>
+                `;
+            } else if (stage === 3) {
+                // Size selection
+                stages.innerHTML = `
+                    <div class="stage">
+                        <div class="stage-header">
+                            <span class="stage-name">📏 Размер порции</span>
+                        </div>
+                        <div class="options-grid">
+                            <div class="option-btn ${currentCooking.size === 'small' ? 'selected' : ''}" onclick="selectOption('size', 'small')">
+                                S
+                            </div>
+                            <div class="option-btn ${currentCooking.size === 'medium' ? 'selected' : ''}" onclick="selectOption('size', 'medium')">
+                                M
+                            </div>
+                            <div class="option-btn ${currentCooking.size === 'large' ? 'selected' : ''}" onclick="selectOption('size', 'large')">
+                                XL
+                            </div>
+                        </div>
+                        <button class="stage-button" onclick="serveDish()" ${!currentCooking.size ? 'disabled' : ''}>
+                            ✅ Подать блюдо
+                        </button>
+                    </div>
+                `;
             }
         }
 
-        // Клик по казану
-        document.getElementById('kazan').addEventListener('click', (e) => {
-            const clickValue = gameState.clickPower;
-            gameState.money += clickValue;
-            gameState.portions++;
-
-            // Эффект клика
-            const effect = document.createElement('div');
-            effect.className = 'click-effect';
-            effect.textContent = `+${clickValue}`;
-            effect.style.left = e.offsetX + 'px';
-            effect.style.top = e.offsetY + 'px';
-            document.getElementById('kazan').appendChild(effect);
-            setTimeout(() => effect.remove(), 1000);
-
-            // Падающий ингредиент
-            const ingredient = document.createElement('div');
-            ingredient.className = 'ingredient';
-            ingredient.textContent = ingredients[Math.floor(Math.random() * ingredients.length)];
-            ingredient.style.left = (Math.random() * 200 + 40) + 'px';
-            ingredient.style.top = '50%';
-            document.getElementById('plov').appendChild(ingredient);
-            setTimeout(() => ingredient.remove(), 1000);
-
-            // Проверка уровня
-            if (gameState.portions >= gameState.portionsNeeded) {
-                levelUp();
-            }
-
-            updateUI();
-            saveGame();
-
-            // Вибрация
-            if (tg.HapticFeedback) {
+        window.selectOption = function(category, value) {
+            currentCooking[category] = value;
+            renderCookingStage();
+            if (tg?.HapticFeedback) {
                 tg.HapticFeedback.impactOccurred('light');
             }
-        });
+        };
 
-        // Повышение уровня
-        function levelUp() {
-            gameState.level++;
-            gameState.portions = 0;
-            gameState.portionsNeeded = Math.floor(gameState.portionsNeeded * 1.5);
+        window.nextStage = function() {
+            gameState.cookingStage++;
+            renderCookingStage();
+            if (tg?.HapticFeedback) {
+                tg.HapticFeedback.impactOccurred('medium');
+            }
+        };
+
+        window.serveDish = function() {
+            const customer = gameState.currentCustomer;
+            const order = gameState.currentOrder;
             
-            showMessage(messages[Math.floor(Math.random() * messages.length)]);
+            // Check accuracy
+            let accuracy = 0;
+            if (currentCooking.meat === order.meat) accuracy++;
+            if (currentCooking.carrot === order.carrot) accuracy++;
+            if (currentCooking.spicy === order.spicy) accuracy++;
+            if (currentCooking.size === order.size) accuracy++;
+
+            const perfectOrder = accuracy === 4;
+            const goodOrder = accuracy >= 3;
+
+            // Calculate money
+            let basePay = 100;
+            const tipMultiplier = gameState.modifiers.find(m => m.effect === 'tips')?.value || 1;
             
-            if (tg.HapticFeedback) {
-                tg.HapticFeedback.notificationOccurred('success');
+            if (perfectOrder) {
+                basePay += customer.type.tip * 2 * tipMultiplier;
+                gameState.combo++;
+                showMessage(successMessages[Math.floor(Math.random() * successMessages.length)]);
+            } else if (goodOrder) {
+                basePay += customer.type.tip * tipMultiplier;
+                gameState.combo = 0;
+                showMessage('👍 Неплохо!');
+            } else {
+                basePay += customer.type.tip * 0.5 * tipMultiplier;
+                gameState.combo = 0;
+                showMessage('😐 Можно лучше...');
+            }
+
+            // Apply combo bonus
+            if (gameState.combo >= 3) {
+                basePay *= (1 + gameState.combo * 0.1);
+            }
+
+            gameState.money += Math.floor(basePay);
+            gameState.ordersCompleted++;
+
+            // Remove customer
+            removeCustomer(customer.id);
+
+            // Hide panel
+            hideCookingPanel();
+
+            // Update UI
+            updateUI();
+
+            if (tg?.HapticFeedback) {
+                tg.HapticFeedback.notificationOccurred(perfectOrder ? 'success' : 'warning');
+            }
+
+            // Check win condition
+            if (gameState.ordersCompleted >= gameState.ordersTarget) {
+                setTimeout(() => endGame(true), 1000);
+            }
+        };
+
+        // REMOVE CUSTOMER
+        function removeCustomer(customerId) {
+            gameState.customers = gameState.customers.filter(c => c.id !== customerId);
+            renderCustomers();
+        }
+
+        // UPDATE CUSTOMER PATIENCE
+        function updateCustomerPatience(customer) {
+            renderCustomers();
+        }
+
+        // UPDATE UI
+        function updateUI() {
+            document.getElementById('money').textContent = Math.floor(gameState.money);
+            document.getElementById('orders').textContent = `${gameState.ordersCompleted}/${gameState.ordersTarget}`;
+            
+            if (gameState.combo >= 3) {
+                document.getElementById('comboIndicator').style.display = 'block';
+                document.getElementById('comboValue').textContent = gameState.combo;
+            } else {
+                document.getElementById('comboIndicator').style.display = 'none';
             }
         }
 
-        // Показ сообщения
+        // SHOW MODIFIER
+        function showModifier(modifier) {
+            const banner = document.getElementById('modifierBanner');
+            banner.textContent = modifier.name;
+            banner.style.display = 'block';
+            setTimeout(() => {
+                banner.style.display = 'none';
+            }, 3000);
+        }
+
+        // SHOW MESSAGE
         function showMessage(text) {
             const msg = document.createElement('div');
             msg.className = 'message';
@@ -465,142 +1043,50 @@
             setTimeout(() => msg.remove(), 2000);
         }
 
-        // Покупка улучшения
-        function buyUpgrade(id) {
-            const upgrade = gameState.upgrades[id];
+        // END GAME
+        function endGame(won = false) {
+            const resultScreen = document.createElement('div');
+            resultScreen.className = 'result-screen';
             
-            if (gameState.money >= upgrade.cost) {
-                gameState.money -= upgrade.cost;
-                upgrade.level++;
-                upgrade.cost = Math.floor(upgrade.baseCost * Math.pow(upgrade.multiplier, upgrade.level));
-                
-                // Пересчет характеристик
-                calculateStats();
-                updateUI();
-                saveGame();
-                
-                if (tg.HapticFeedback) {
-                    tg.HapticFeedback.impactOccurred('medium');
-                }
-                
-                showMessage('✅ Куплено!');
-            } else {
-                if (tg.HapticFeedback) {
-                    tg.HapticFeedback.notificationOccurred('error');
-                }
-                showMessage('❌ Не хватает сум!');
-            }
-        }
+            const stars = gameState.ordersCompleted >= gameState.ordersTarget ? '⭐⭐⭐' : 
+                         gameState.ordersCompleted >= gameState.ordersTarget * 0.7 ? '⭐⭐' : '⭐';
 
-        // Пересчет характеристик
-        function calculateStats() {
-            let clickPower = 1;
-            let autoPerSecond = 0;
-
-            // Нож
-            clickPower += upgradesConfig.knife.effect(gameState.upgrades.knife.level);
-            
-            // Помощник
-            autoPerSecond += upgradesConfig.helper.effect(gameState.upgrades.helper.level);
-            
-            // Казан
-            clickPower += upgradesConfig.kazan.effect(gameState.upgrades.kazan.level);
-            
-            // Специи
-            autoPerSecond += upgradesConfig.spices.effect(gameState.upgrades.spices.level);
-            
-            // Ошпаз
-            if (gameState.upgrades.oshpaz.level > 0) {
-                clickPower += upgradesConfig.oshpaz.effect(gameState.upgrades.oshpaz.level);
-                autoPerSecond += gameState.upgrades.oshpaz.level * 5;
-            }
-
-            gameState.clickPower = clickPower;
-            gameState.autoPerSecond = autoPerSecond;
-        }
-
-        // Автоматический доход
-        setInterval(() => {
-            if (gameState.autoPerSecond > 0) {
-                gameState.money += gameState.autoPerSecond;
-                updateUI();
-                saveGame();
-            }
-        }, 1000);
-
-        // Обновление UI
-        function updateUI() {
-            document.getElementById('money').textContent = Math.floor(gameState.money);
-            document.getElementById('level').textContent = gameState.level;
-            document.getElementById('perClick').textContent = gameState.clickPower;
-            
-            const progress = (gameState.portions / gameState.portionsNeeded) * 100;
-            document.getElementById('progress').style.width = progress + '%';
-            document.getElementById('progressText').textContent = 
-                `${gameState.portions}/${gameState.portionsNeeded} порций`;
-
-            // Обновление списка улучшений
-            renderUpgrades();
-        }
-
-        // Отрисовка улучшений
-        function renderUpgrades() {
-            const list = document.getElementById('upgradesList');
-            list.innerHTML = '';
-
-            Object.keys(upgradesConfig).forEach(id => {
-                const config = upgradesConfig[id];
-                const upgrade = gameState.upgrades[id];
-                
-                const div = document.createElement('div');
-                div.className = 'upgrade-item';
-                
-                if (gameState.money >= upgrade.cost) {
-                    div.classList.add('available');
-                } else {
-                    div.classList.add('disabled');
-                }
-
-                div.innerHTML = `
-                    <div class="upgrade-info">
-                        <div class="upgrade-name">${config.name}</div>
-                        <div class="upgrade-description">${config.description} (${upgrade.level} ур.)</div>
+            resultScreen.innerHTML = `
+                <div class="result-content">
+                    <div class="result-title">${won ? 'Смена завершена! 🎉' : 'Время вышло! ⏰'}</div>
+                    <div style="font-size: 48px; margin: 20px 0;">${stars}</div>
+                    <div class="result-stats">
+                        <div class="result-stat">
+                            <span>💰 Заработано:</span>
+                            <strong>${Math.floor(gameState.money)} сум</strong>
+                        </div>
+                        <div class="result-stat">
+                            <span>⭐ Заказов:</span>
+                            <strong>${gameState.ordersCompleted}/${gameState.ordersTarget}</strong>
+                        </div>
+                        <div class="result-stat">
+                            <span>🔥 Макс. комбо:</span>
+                            <strong>x${gameState.combo}</strong>
+                        </div>
                     </div>
-                    <div class="upgrade-cost ${upgrade.level > 0 ? 'owned' : ''}">
-                        ${upgrade.level > 0 ? '✓ ' : ''}${upgrade.cost} 💰
+                    <div class="result-buttons">
+                        <button class="result-btn primary" onclick="location.reload()">
+                            🔄 Новая смена
+                        </button>
                     </div>
-                `;
+                </div>
+            `;
 
-                div.addEventListener('click', () => buyUpgrade(id));
-                list.appendChild(div);
-            });
+            document.body.appendChild(resultScreen);
+
+            if (tg?.MainButton) {
+                tg.MainButton.setText('Поделиться результатом 📤');
+                tg.MainButton.show();
+            }
         }
 
-        // Инициализация
-        loadGame();
-        calculateStats();
-        updateUI();
-
-        // Сохранение при закрытии
-        window.addEventListener('beforeunload', saveGame);
-        
-        // Telegram события
-        tg.onEvent('viewportChanged', () => {
-            if (tg.isExpanded) {
-                console.log('Expanded');
-            }
-        });
-
-        // Кнопка "Поделиться"
-        tg.MainButton.setText('Поделиться результатом 📤');
-        tg.MainButton.onClick(() => {
-            const text = `🍚 Я уже ${gameState.level} уровня в Плов-мастер!\n💰 Заработал ${Math.floor(gameState.money)} сум!\nПопробуй и ты стать лучшим ошпазом Ташкента!`;
-            tg.shareMessage(text);
-        });
-        tg.MainButton.show();
-
-        // Периодическое сохранение
-        setInterval(saveGame, 30000); // каждые 30 секунд
+        // START GAME
+        init();
     </script>
 </body>
 </html>
