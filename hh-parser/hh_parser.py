@@ -45,16 +45,19 @@ class HHParser:
         self.gc: Optional[gspread.Client] = None
         self.worksheet = None
 
-    def login_to_hh(self) -> bool:
+    def login_to_hh(self, headless: bool = False) -> bool:
         """
         Авторизация на hh.uz
         Использует сохраненные cookies или требует ручной авторизации
+
+        Args:
+            headless: Запуск браузера в headless режиме (по умолчанию False для отладки)
         """
         logger.info("Начало авторизации на hh.uz")
 
         try:
             playwright = sync_playwright().start()
-            self.browser = playwright.chromium.launch(headless=True)
+            self.browser = playwright.chromium.launch(headless=headless)
             context = self.browser.new_context()
 
             # Загрузка cookies если они есть
@@ -74,30 +77,43 @@ class HHParser:
                 return True
 
             logger.info("Требуется новая авторизация")
+            logger.info("=" * 60)
+            logger.warning("ВНИМАНИЕ: Откроется браузер для авторизации на hh.uz")
+            logger.warning("Пожалуйста, авторизуйтесь ВРУЧНУЮ любым доступным способом:")
+            logger.warning("  - Email (если придет письмо)")
+            logger.warning("  - SMS (если доступно)")
+            logger.warning("  - Или другой метод, который предложит hh.uz")
+            logger.warning("После успешной авторизации нажмите Enter в консоли...")
+            logger.info("=" * 60)
 
             # Переход на страницу входа
-            login_button = self.page.query_selector('a[data-qa="login"]')
-            if login_button:
-                login_button.click()
-                time.sleep(2)
-
-            # Ввод email
-            email_input = self.page.query_selector('input[data-qa="login-input-username"]')
-            if email_input:
-                email_input.fill(self.email)
-                time.sleep(1)
-
-                # Нажатие кнопки "Войти"
-                submit_button = self.page.query_selector('button[data-qa="account-login-submit"]')
-                if submit_button:
-                    submit_button.click()
+            try:
+                login_button = self.page.query_selector('a[data-qa="login"]')
+                if login_button:
+                    login_button.click()
                     time.sleep(3)
 
-            logger.warning("ВНИМАНИЕ: Необходимо вручную ввести код из письма!")
-            logger.warning("После ввода кода нажмите Enter в консоли...")
-            input("Нажмите Enter после ввода кода из письма: ")
+                # Попытка ввода email (необязательно, можно сделать вручную)
+                email_input = self.page.query_selector('input[data-qa="login-input-username"]')
+                if email_input:
+                    logger.info(f"Автоматический ввод email: {self.email}")
+                    email_input.fill(self.email)
+                    time.sleep(1)
 
-            time.sleep(3)
+                    # Нажатие кнопки "Войти"
+                    submit_button = self.page.query_selector('button[data-qa="account-login-submit"]')
+                    if submit_button:
+                        submit_button.click()
+                        time.sleep(5)
+
+                logger.info("Проверьте браузер и выберите метод авторизации")
+                logger.info("Если не пришло письмо - попробуйте SMS или другой метод")
+            except Exception as e:
+                logger.warning(f"Автоматический ввод не удался: {e}")
+                logger.warning("Пожалуйста, авторизуйтесь вручную в браузере")
+
+            input("\nНажмите Enter после того, как УСПЕШНО авторизуетесь в браузере: ")
+            time.sleep(2)
 
             # Проверка успешной авторизации
             if self.page.query_selector('a[data-qa="mainmenu_applicantProfile"]'):
