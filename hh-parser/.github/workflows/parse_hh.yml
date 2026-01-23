@@ -1,0 +1,61 @@
+name: Parse HH.UZ Jobs
+
+on:
+  # Запуск каждый день в 14:00 UTC (19:00 по Ташкенту)
+  schedule:
+    - cron: '0 14 * * *'
+
+  # Возможность ручного запуска через GitHub UI
+  workflow_dispatch:
+
+jobs:
+  parse:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.10'
+
+    - name: Install dependencies
+      run: |
+        cd hh-parser
+        pip install --upgrade pip
+        pip install -r requirements.txt
+
+    - name: Install Playwright browsers
+      run: |
+        cd hh-parser
+        playwright install chromium
+        playwright install-deps chromium
+
+    - name: Create credentials.json from secret
+      run: |
+        cd hh-parser
+        echo '${{ secrets.GOOGLE_CREDENTIALS }}' > credentials.json
+
+    - name: Create hh_cookies.json from secret (if exists)
+      run: |
+        cd hh-parser
+        if [ -n "${{ secrets.HH_COOKIES }}" ]; then
+          echo '${{ secrets.HH_COOKIES }}' > hh_cookies.json
+        else
+          echo "No cookies found, will need manual login"
+        fi
+
+    - name: Run parser
+      run: |
+        cd hh-parser
+        python hh_parser.py
+
+    - name: Upload logs on failure
+      if: failure()
+      uses: actions/upload-artifact@v4
+      with:
+        name: error-logs
+        path: hh-parser/errors.log
+        retention-days: 7
