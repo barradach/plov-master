@@ -1,0 +1,482 @@
+[
+  {
+    "name": "__ddg9_",
+    "value": "192.166.231.1",
+    "domain": ".hh.uz",
+    "path": "/",
+    "expires": 1769184525.568576,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "__ddg1_",
+    "value": "Ch1lInPnvtMS1F9CmFrn",
+    "domain": ".hh.uz",
+    "path": "/",
+    "expires": 1800719225.737674,
+    "httpOnly": true,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "regions",
+    "value": "97",
+    "domain": "hh.uz",
+    "path": "/",
+    "expires": 1800719225.737748,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "redirect_host",
+    "value": "tashkent.hh.uz",
+    "domain": ".hh.uz",
+    "path": "/",
+    "expires": 1800719225.737773,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "_xsrf",
+    "value": "b4cad9ffad8c61b4e73da05bf1c5bfc6",
+    "domain": ".hh.uz",
+    "path": "/",
+    "expires": -1,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "hhtoken",
+    "value": "TcLtYnTCKHuFXUW!Uo0Lnoxd49Xp",
+    "domain": ".hh.uz",
+    "path": "/",
+    "expires": 1803743300.371225,
+    "httpOnly": true,
+    "secure": true,
+    "sameSite": "None"
+  },
+  {
+    "name": "hhuid",
+    "value": "We00x29FJO2OQmlzl!ozVw--",
+    "domain": ".hh.uz",
+    "path": "/",
+    "expires": 1803743320.865297,
+    "httpOnly": false,
+    "secure": true,
+    "sameSite": "None"
+  },
+  {
+    "name": "regions",
+    "value": "2759",
+    "domain": "tashkent.hh.uz",
+    "path": "/",
+    "expires": 1800719228.190237,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "region_clarified",
+    "value": "NOT_SET",
+    "domain": ".hh.uz",
+    "path": "/",
+    "expires": 1800719228.190249,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "display",
+    "value": "desktop",
+    "domain": "tashkent.hh.uz",
+    "path": "/",
+    "expires": -1,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "crypted_hhuid",
+    "value": "5E0610CE92AD27FB5292401C9A817CBEECA85D7147FA373F270D1C5E6D605F5E",
+    "domain": ".hh.uz",
+    "path": "/",
+    "expires": -1,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "_ibc",
+    "value": "False",
+    "domain": "tashkent.hh.uz",
+    "path": "/",
+    "expires": -1,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "GMT",
+    "value": "5",
+    "domain": ".hh.uz",
+    "path": "/",
+    "expires": -1,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "VID",
+    "value": "0AvZbs3ss6fB1fSvVz002HAt",
+    "domain": ".yadro.ru",
+    "path": "/",
+    "expires": 1800651599.910116,
+    "httpOnly": true,
+    "secure": true,
+    "sameSite": "None"
+  },
+  {
+    "name": "_ym_uid",
+    "value": "176918322921161880",
+    "domain": ".hh.uz",
+    "path": "/",
+    "expires": 1800719229,
+    "httpOnly": false,
+    "secure": true,
+    "sameSite": "None"
+  },
+  {
+    "name": "_ym_d",
+    "value": "1769183229",
+    "domain": ".hh.uz",
+    "path": "/",
+    "expires": 1800719229,
+    "httpOnly": false,
+    "secure": true,
+    "sameSite": "None"
+  },
+  {
+    "name": "_ym_isad",
+    "value": "2",
+    "domain": ".hh.uz",
+    "path": "/",
+    "expires": 1769255229,
+    "httpOnly": false,
+    "secure": true,
+    "sameSite": "None"
+  },
+  {
+    "name": "yabs-sid",
+    "value": "2212905131769183229",
+    "domain": "mc.yandex.ru",
+    "path": "/",
+    "expires": -1,
+    "httpOnly": false,
+    "secure": true,
+    "sameSite": "None"
+  },
+  {
+    "name": "i",
+    "value": "OVy1m9lmrGGwp7hR8QJj3euNhy65wpjJsIObVfep8xWTdcwNcXGHi3Ve9xEOyUlvZJn9xFAGyt21LcAR6QRD/aXyPtg=",
+    "domain": ".yandex.ru",
+    "path": "/",
+    "expires": 1803743229.119577,
+    "httpOnly": true,
+    "secure": true,
+    "sameSite": "None"
+  },
+  {
+    "name": "yandexuid",
+    "value": "5413359911769183229",
+    "domain": ".yandex.ru",
+    "path": "/",
+    "expires": 1803743229.119605,
+    "httpOnly": false,
+    "secure": true,
+    "sameSite": "None"
+  },
+  {
+    "name": "yuidss",
+    "value": "5413359911769183229",
+    "domain": ".yandex.ru",
+    "path": "/",
+    "expires": 1803743229.119622,
+    "httpOnly": false,
+    "secure": true,
+    "sameSite": "None"
+  },
+  {
+    "name": "ymex",
+    "value": "2084543229.yrts.1769183229#2084543229.yrtsi.1769183229",
+    "domain": ".yandex.ru",
+    "path": "/",
+    "expires": 1800719229,
+    "httpOnly": false,
+    "secure": true,
+    "sameSite": "None"
+  },
+  {
+    "name": "receive-cookie-deprecation",
+    "value": "1",
+    "domain": ".yandex.ru",
+    "path": "/",
+    "expires": 1800719321,
+    "httpOnly": true,
+    "secure": true,
+    "sameSite": "None"
+  },
+  {
+    "name": "_ga",
+    "value": "GA1.1.286051341.1769183231",
+    "domain": ".hh.uz",
+    "path": "/",
+    "expires": 1803743320.082905,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "uxs_uid",
+    "value": "c86a5f60-f872-11f0-9668-c591f9a4aaae",
+    "domain": "tashkent.hh.uz",
+    "path": "/",
+    "expires": 1803743232.209922,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "_gcl_au",
+    "value": "1.1.337644974.1769183232",
+    "domain": ".hh.uz",
+    "path": "/",
+    "expires": 1776959232,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "device_magritte_breakpoint",
+    "value": "l",
+    "domain": "tashkent.hh.uz",
+    "path": "/",
+    "expires": 1770392920,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "device_breakpoint",
+    "value": "m",
+    "domain": "tashkent.hh.uz",
+    "path": "/",
+    "expires": 1770392920,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "IDE",
+    "value": "AHWqTUmvlZtvAAcTnEv8SoLOTxL5Mh_hL0X7t2FWnBll04yVPxyLeBlBL9mF-PYF4OM",
+    "domain": ".doubleclick.net",
+    "path": "/",
+    "expires": 1803743233.635723,
+    "httpOnly": true,
+    "secure": true,
+    "sameSite": "None"
+  },
+  {
+    "name": "hhrole",
+    "value": "applicant",
+    "domain": ".hh.uz",
+    "path": "/",
+    "expires": -1,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "_hi",
+    "value": "78982950",
+    "domain": "tashkent.hh.uz",
+    "path": "/",
+    "expires": -1,
+    "httpOnly": false,
+    "secure": true,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "crypted_id",
+    "value": "0CA76E60B464190C8EA251CA2CBC466AA5471C6F722104504734B32F0D03E9F8",
+    "domain": ".hh.uz",
+    "path": "/",
+    "expires": -1,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "hhul",
+    "value": "f6140fb4fc7486d96413ccab3a0fc1a9e8cc68c743f99dadcd06f66a667c6622",
+    "domain": ".hh.uz",
+    "path": "/",
+    "expires": 1803743319.654572,
+    "httpOnly": true,
+    "secure": true,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "yashr",
+    "value": "8000145051769183304",
+    "domain": ".yandex.ru",
+    "path": "/",
+    "expires": 1800719304,
+    "httpOnly": true,
+    "secure": true,
+    "sameSite": "None"
+  },
+  {
+    "name": "_ga_LGX55EQH2G",
+    "value": "GS2.1.sc03c52993f1bc44a50a95d48cc85fa50c3cc4cc5e58e1ddef22c0d7efa934617$o1$g1$t1769183320$j41$l0$h0",
+    "domain": ".hh.uz",
+    "path": "/",
+    "expires": 1803743320.576207,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "bh",
+    "value": "EiciTm90X0EgQnJhbmQiO3Y9IjgiLCAiQ2hyb21pdW0iO3Y9IjEyMCIaA3g4NiINMTIwLjAuNjA5OS4yOCoCPzA6CSJXaW5kb3dzIkIGMTkuMC4wSgI2NFI2Ik5vdF9BIEJyYW5kIjt2PSI4LjAuMC4wIiwiQ2hyb21pdW0iO3Y9IjEyMC4wLjYwOTkuMjgiYNmwzssGah7cyuH/CJLYobEDn8/h6gP7+vDnDev//fYPm9rNhwg=",
+    "domain": ".yandex.ru",
+    "path": "/",
+    "expires": 1803743320.965739,
+    "httpOnly": false,
+    "secure": true,
+    "sameSite": "None"
+  },
+  {
+    "name": "__zzatgib-w-hh",
+    "value": "MDA0dC0jViV+FmELHw4/aQsbSl1pCENQGC9LX3lbOx9SZ3hdIkVYf3krIRZ6cFZTCzxiPUNzLy5ta04cOVURCxIXRF5cVWl1FRpLSiVueCplJS0xViR8SylEXFMKJiEUem0kUhAQVy8NPjteLW8PJwsSWAkhCklpC15zXV8WPkQhbAs4LBtFOA8teB1keEdXay5KQnclJVEQPBY9dnMwXW5lTxx6FlNEXQp/VxoVMXFXCwwTY253JywbN1ddHBEkWA4hPwsXXFU+NVQOPHVXLw0uOF4tbx5mTWIgS1hQeyYcGnlnFRtQSxgvS18zWn4lDzRDS1sKFA4/VFFCQisVWVJ1KW59OjAbRVckZ1BhIUxaTWshC1E0NWYQSk9NRzM4P2h9HlQcOVURDxYSNhcjEn5xLFAPDl4/QnB8LTdXYTAPFhFNRxU9VlJPQyhrG3FYMA==Q3IijA==",
+    "domain": ".tashkent.hh.uz",
+    "path": "/",
+    "expires": 1800719321,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "__zzatgib-w-hh",
+    "value": "MDA0dC0jViV+FmELHw4/aQsbSl1pCENQGC9LX3lbOx9SZ3hdIkVYf3krIRZ6cFZTCzxiPUNzLy5ta04cOVURCxIXRF5cVWl1FRpLSiVueCplJS0xViR8SylEXFMKJiEUem0kUhAQVy8NPjteLW8PJwsSWAkhCklpC15zXV8WPkQhbAs4LBtFOA8teB1keEdXay5KQnclJVEQPBY9dnMwXW5lTxx6FlNEXQp/VxoVMXFXCwwTY253JywbN1ddHBEkWA4hPwsXXFU+NVQOPHVXLw0uOF4tbx5mTWIgS1hQeyYcGnlnFRtQSxgvS18zWn4lDzRDS1sKFA4/VFFCQisVWVJ1KW59OjAbRVckZ1BhIUxaTWshC1E0NWYQSk9NRzM4P2h9HlQcOVURDxYSNhcjEn5xLFAPDl4/QnB8LTdXYTAPFhFNRxU9VlJPQyhrG3FYMA==Q3IijA==",
+    "domain": ".hh.uz",
+    "path": "/",
+    "expires": 1800719321,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "__ddg8_",
+    "value": "saQyXC5eq7mM17JJ",
+    "domain": ".hh.uz",
+    "path": "/",
+    "expires": 1769184525.56846,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "__ddg10_",
+    "value": "1769183326",
+    "domain": ".hh.uz",
+    "path": "/",
+    "expires": 1769184525.568551,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "gsscgib-w-hh",
+    "value": "VblGRgbJKXlP/Mb1V0beeFoxVSWOTXnGQZwyiJo1nSvumL8f7vF6OScjZykTaxiZlPDaHBsPnwnYlLVVhSwHd+laPci8DTD8T0Ebn65gAoKV6vr1gll6W8LVDAGJw6kBk/ILaFIqD27KHMuXdv8FloW997xEtYVcxyeT6oysBDzw97yTikMCs9ZCA+zoh6X+XlyWdwJkyo+My/T6+OQ1zhjTck3H/ufI1Q6Ax8RWeTG3H7muE3zN99yHkDc80lCuzGtfxybrADFylkG/x+ZFWcbChqP0",
+    "domain": "tashkent.hh.uz",
+    "path": "/",
+    "expires": 1800719325.568596,
+    "httpOnly": false,
+    "secure": true,
+    "sameSite": "None"
+  },
+  {
+    "name": "cfidsgib-w-hh",
+    "value": "HVAlcgCyrbwPEMLDyMFI8Y/+JZiOIJyvIyuo9OYdUIi5VQtsMc1xOJUiJ1vtv5lFj6ZgwB8INzdjelyFdPKcfY4hebiH3ySvBdYU5lWEp4eVL6sY5x8L5nH3en18z4EZi4gFbd2Pb/ZclGfQ4fhpFMKUQU1UPycLidmofw==",
+    "domain": "tashkent.hh.uz",
+    "path": "/",
+    "expires": 1800719325.568689,
+    "httpOnly": false,
+    "secure": true,
+    "sameSite": "None"
+  },
+  {
+    "name": "cfidsgib-w-hh",
+    "value": "HVAlcgCyrbwPEMLDyMFI8Y/+JZiOIJyvIyuo9OYdUIi5VQtsMc1xOJUiJ1vtv5lFj6ZgwB8INzdjelyFdPKcfY4hebiH3ySvBdYU5lWEp4eVL6sY5x8L5nH3en18z4EZi4gFbd2Pb/ZclGfQ4fhpFMKUQU1UPycLidmofw==",
+    "domain": ".tashkent.hh.uz",
+    "path": "/",
+    "expires": 1800719325,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "cfidsgib-w-hh",
+    "value": "HVAlcgCyrbwPEMLDyMFI8Y/+JZiOIJyvIyuo9OYdUIi5VQtsMc1xOJUiJ1vtv5lFj6ZgwB8INzdjelyFdPKcfY4hebiH3ySvBdYU5lWEp4eVL6sY5x8L5nH3en18z4EZi4gFbd2Pb/ZclGfQ4fhpFMKUQU1UPycLidmofw==",
+    "domain": ".hh.uz",
+    "path": "/",
+    "expires": 1800719325,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "gsscgib-w-hh",
+    "value": "VblGRgbJKXlP/Mb1V0beeFoxVSWOTXnGQZwyiJo1nSvumL8f7vF6OScjZykTaxiZlPDaHBsPnwnYlLVVhSwHd+laPci8DTD8T0Ebn65gAoKV6vr1gll6W8LVDAGJw6kBk/ILaFIqD27KHMuXdv8FloW997xEtYVcxyeT6oysBDzw97yTikMCs9ZCA+zoh6X+XlyWdwJkyo+My/T6+OQ1zhjTck3H/ufI1Q6Ax8RWeTG3H7muE3zN99yHkDc80lCuzGtfxybrADFylkG/x+ZFWcbChqP0",
+    "domain": ".tashkent.hh.uz",
+    "path": "/",
+    "expires": 1800719325,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "gsscgib-w-hh",
+    "value": "VblGRgbJKXlP/Mb1V0beeFoxVSWOTXnGQZwyiJo1nSvumL8f7vF6OScjZykTaxiZlPDaHBsPnwnYlLVVhSwHd+laPci8DTD8T0Ebn65gAoKV6vr1gll6W8LVDAGJw6kBk/ILaFIqD27KHMuXdv8FloW997xEtYVcxyeT6oysBDzw97yTikMCs9ZCA+zoh6X+XlyWdwJkyo+My/T6+OQ1zhjTck3H/ufI1Q6Ax8RWeTG3H7muE3zN99yHkDc80lCuzGtfxybrADFylkG/x+ZFWcbChqP0",
+    "domain": ".hh.uz",
+    "path": "/",
+    "expires": 1800719325,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "fgsscgib-w-hh",
+    "value": "WMWla40e8abc74275c6eabb83522fbbfa8644f37",
+    "domain": ".tashkent.hh.uz",
+    "path": "/",
+    "expires": 1800719325,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "fgsscgib-w-hh",
+    "value": "WMWla40e8abc74275c6eabb83522fbbfa8644f37",
+    "domain": ".hh.uz",
+    "path": "/",
+    "expires": 1800719325,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  }
+]
